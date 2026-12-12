@@ -1,4 +1,4 @@
 pre-commit:
   commands:
     verify:
-      run: bun run ci
+      run: bun run fast

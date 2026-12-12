@@ -17,7 +17,8 @@
     "lint": "oxlint --deny-warnings && eslint . --max-warnings 0",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "ci": "bun run --parallel lint format:check check test"
+    "fast": "bun run --parallel lint format:check test",
+    "ci": "bun run --parallel fast check && bun run test:e2e"
   },
   "dependencies": {
     "@ffmpeg/core": "0.12.10",
