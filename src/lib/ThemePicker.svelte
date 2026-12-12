@@ -30,7 +30,7 @@
       value={label.toLowerCase()}
       aria-label={label}
       title={label}
-      class="control grid size-11 cursor-pointer place-items-center rounded-lg hover:bg-ink/10 focus-visible:outline-ink data-checked:bg-ink data-checked:text-accent"
+      class="control grid size-11 cursor-pointer place-items-center rounded-lg hover:bg-foreground/10 data-checked:bg-selection data-checked:text-accent"
     >
       <Icon size={19} />
     </Radio>

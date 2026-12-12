@@ -1,14 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 52" shape-rendering="crispEdges" fill="#232323">
   <style>
     @media (prefers-color-scheme: dark) {
-      .spark { fill: #fcfffe }
-      .shadow { fill: #1a1a1a }
+      svg { fill: #08111c }
+      .spark { fill: #a2bfc5 }
+      .shadow { fill: #09141c }
+      .shell { fill: #74d4b0 }
+      .edge { fill: #326960 }
+      .label { fill: #deede5 }
+      .highlight { fill: #bcf6d9 }
     }
   </style>
   <defs>
     <g id="star">
       <path d="M5 0h2v3h2v2h3v2H9v2H7v3H5V9H3V7H0V5h3V3h2z"/>
-      <path fill="#a1ffcb" d="M5 3h2v2h2v2H7v2H5V7H3V5h2z"/>
+      <path class="shell" fill="#a1ffcb" d="M5 3h2v2h2v2H7v2H5V7H3V5h2z"/>
     </g>
     <g id="reel">
       <path d="M0-5h4v2h2v7H4v2h-7V4h-2v-7h2v-2Z"/>
@@ -21,11 +26,11 @@
   <use class="spark" href="#star" x="76" y="29"/>
   <path class="spark" d="M71 0h2v3h3v2h-3v3h-2V5h-3V3h3zM10 37h2v2h2v2h-2v2h-2v-2H8v-2h2zM82 16h2v2h-2zM17 3h2v2h-2z"/>
   <path d="M19 8h52v2h2v2h2v28h-2v2h-2v2H19v-2h-2v-2h-2V12h2v-2h2z"/>
-  <path fill="#418a67" d="M19 10h52v2h2v28h-2v2H19v-2h-2V12h2z"/>
-  <path fill="#a1ffcb" d="M19 10h52v2h2v23h-2v2H19v-2h-2V12h2z"/>
-  <path fill="#edfff3" d="M19 10h50v2H19v21h-2V12h2z"/>
+  <path class="edge" fill="#418a67" d="M19 10h52v2h2v28h-2v2H19v-2h-2V12h2z"/>
+  <path class="shell" fill="#a1ffcb" d="M19 10h52v2h2v23h-2v2H19v-2h-2V12h2z"/>
+  <path class="highlight" fill="#edfff3" d="M19 10h50v2H19v21h-2V12h2z"/>
   <path d="M23 14h44v2h2v15h-2v2H23v-2h-2V16h2z"/>
-  <path fill="#ffffff" d="M23 16h44v15H23z"/>
+  <path class="label" fill="#ffffff" d="M23 16h44v15H23z"/>
   <path fill="#bfe4cf" d="M23 16h43v2H23z"/>
   <use href="#reel" x="30" y="23"/>
   <use href="#reel" x="59" y="23"/>

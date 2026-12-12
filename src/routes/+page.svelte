@@ -105,10 +105,10 @@
   >
     <div class="wrap grid w-full max-w-7xl min-w-0 justify-items-center">
       <article
-        class="w-full max-w-xl min-w-0 overflow-hidden rounded-[20px] border-2 border-frame bg-panel shadow-window"
+        class="w-full max-w-xl min-w-0 overflow-hidden rounded-[20px] border-(length:--edge) border-frame bg-panel shadow-window"
       >
         <header
-          class="flex items-center justify-between gap-1 border-b-2 border-frame bg-accent px-3 py-2 text-ink min-[375px]:gap-3 min-[375px]:px-4 min-[375px]:py-3 sm:px-6 sm:py-4"
+          class="flex items-center justify-between gap-1 border-b-(length:--edge) border-frame bg-title px-3 py-2 min-[375px]:gap-3 min-[375px]:px-4 min-[375px]:py-3 sm:px-6 sm:py-4"
         >
           <h1
             id="brand"
@@ -136,7 +136,7 @@
           {#if clip.phase === 'empty' || dragging}
             <button
               type="button"
-              class="drop group grid w-full grid-cols-1 cursor-pointer justify-items-center gap-8 rounded-xl border-2 border-dashed border-muted-foreground bg-muted px-4 py-12 hover:border-foreground focus-visible:border-foreground data-dragging:border-foreground data-dragging:bg-accent/30 sm:py-16"
+              class="drop group grid w-full grid-cols-1 cursor-pointer justify-items-center gap-8 rounded-xl border-(length:--edge) border-dashed border-dash bg-muted px-4 py-12 hover:border-primary focus-visible:border-primary data-dragging:border-primary data-dragging:bg-accent/30 sm:py-16"
               data-dragging={dragging || undefined}
               onclick={() => picker.click()}
             >
@@ -244,8 +244,12 @@
 
 <style>
   .stripes {
-    height: 13px;
-    background: repeating-linear-gradient(var(--color-ink) 0 1px, transparent 1px 4px);
+    height: 1px;
+    color: var(--color-stripe);
+    background: currentColor;
+    box-shadow:
+      0 -4px,
+      0 4px;
   }
 
   @media (max-height: 680px) {
@@ -315,7 +319,7 @@
   progress {
     appearance: none;
     overflow: hidden;
-    border: 2px solid;
+    border: var(--edge) solid var(--color-dash);
     border-radius: 5px;
     background: var(--color-muted);
   }

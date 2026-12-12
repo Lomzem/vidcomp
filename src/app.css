@@ -7,41 +7,46 @@
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --color-ink: #232323;
   --color-paper: #fff;
-  --color-accent: #a1ffcb;
-  --color-background: light-dark(var(--color-paper), #181818);
-  --color-panel: light-dark(var(--color-paper), var(--color-ink));
-  --color-foreground: light-dark(var(--color-ink), var(--color-paper));
-  --color-muted: light-dark(#f3f3f3, #303030);
-  --color-muted-foreground: light-dark(#686868, #bdbdbd);
+  --color-accent: light-dark(#a1ffcb, #86f0bf);
+  --color-title: light-dark(var(--color-accent), #222f3c);
+  --color-stripe: light-dark(var(--color-ink), #53697c);
+  --color-dash: light-dark(#686868, #526a7e);
+  --color-selection: light-dark(var(--color-ink), #284e4b);
+  --color-background: light-dark(var(--color-paper), #10161e);
+  --color-panel: light-dark(var(--color-paper), #1b2531);
+  --color-foreground: light-dark(var(--color-ink), #edf5f7);
+  --color-muted: light-dark(#f3f3f3, #121a24);
+  --color-muted-foreground: light-dark(#686868, #acbbc8);
   --color-destructive: light-dark(#ac2244, #ff9ca3);
   --color-primary: light-dark(var(--color-ink), var(--color-accent));
-  --color-primary-foreground: light-dark(var(--color-paper), var(--color-ink));
-  --color-frame: light-dark(var(--color-ink), #0a0a0a);
-  --shadow-window: 5px 5px var(--color-frame);
+  --color-primary-foreground: light-dark(var(--color-paper), #0f2723);
+  --color-frame: light-dark(var(--color-ink), #344351);
+  --shadow-window:
+    5px 5px light-dark(var(--color-ink), transparent),
+    0 14px 42px light-dark(transparent, #03090f55), 0 3px light-dark(transparent, #070e1b);
 }
 
 @layer base {
   :root {
     color-scheme: dark;
+    --edge: 1px;
   }
 
   :root[data-theme='light'] {
     color-scheme: light;
+    --edge: 2px;
   }
 
   @media (prefers-color-scheme: light) {
     :root:not([data-theme='dark']) {
       color-scheme: light;
+      --edge: 2px;
     }
   }
 
   body {
     @apply bg-background text-foreground antialiased;
-    background-image: radial-gradient(
-      --alpha(var(--color-foreground) / 18%) 0.65px,
-      transparent 0.85px
-    );
-    background-size: 24px 24px;
+    background-image: url(./lib/dot.svg);
   }
 
   :focus-visible {

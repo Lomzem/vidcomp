@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#232323" shape-rendering="crispEdges">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      svg { fill: #0a1c21 }
+      .screen { fill: #88ecbd }
+      .edge { fill: #458e74 }
+    }
+  </style>
   <path d="M3 2h18v2h2v16h-2v2H3v-2H1V4h2z"/>
-  <path fill="#ffffff" d="M3 4h18v16H3z"/>
-  <path fill="#68c28e" d="M3 17h18v3H3z"/>
+  <path class="screen" fill="#ffffff" d="M3 4h18v16H3z"/>
+  <path class="edge" fill="#68c28e" d="M3 17h18v3H3z"/>
   <path fill="#cbffda" d="M3 4h18v2H3z"/>
   <path fill="#232323" d="M9 7h2v1h2v1h2v1h2v3h-2v1h-2v1h-2v1H9z"/>
 </svg>
