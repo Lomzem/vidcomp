@@ -1,0 +1,66 @@
+@layer ui-sdk;
+
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-background: #fff;
+  --color-foreground: #232323;
+  --color-muted: #f3f3f3;
+  --color-muted-foreground: #686868;
+  --color-accent: #a1ffcb;
+  --color-destructive: #ac2244;
+  --shadow-window: 5px 5px var(--color-foreground);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: radial-gradient(
+      --alpha(var(--color-foreground) / 18%) 0.65px,
+      transparent 0.85px
+    );
+    background-size: 24px 24px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-foreground);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .control {
+    transition:
+      background-color 120ms,
+      color 120ms;
+  }
+
+  .control:active {
+    background-color: var(--color-accent);
+    color: var(--color-foreground);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .control {
+      transition-property: background-color, color, translate, scale;
+      transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .control:hover,
+      .drop:hover .control {
+        translate: 0 -1px;
+        transition-duration: 150ms;
+      }
+    }
+
+    .control:active,
+    .drop:active .control {
+      translate: 0 1px;
+      scale: 0.985;
+      transition-duration: 90ms;
+    }
+  }
+}
