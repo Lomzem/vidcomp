@@ -13,6 +13,7 @@
   import { onDestroy } from 'svelte';
   import Button, { buttonVariants } from '#lib/components/ui/button/button.svelte';
   import { compress, targets } from '#lib/compression/index.ts';
+  import ThemePicker from '#lib/ThemePicker.svelte';
   import mark from '#lib/mark.svg';
   import tape from '#lib/tape.svg';
 
@@ -99,25 +100,28 @@
 
 <main>
   <section
-    class="grid min-h-svh place-items-center px-6 py-6 sm:px-12 lg:px-20"
+    class="grid min-h-svh place-items-center px-4 py-6 min-[375px]:px-6 sm:px-12 lg:px-20"
     aria-labelledby="brand"
   >
     <div class="wrap grid w-full max-w-7xl min-w-0 justify-items-center">
       <article
-        class="w-full max-w-xl min-w-0 overflow-hidden rounded-[20px] border-2 bg-background shadow-window"
+        class="w-full max-w-xl min-w-0 overflow-hidden rounded-[20px] border-2 border-frame bg-panel shadow-window"
       >
-        <header class="flex items-center gap-4 border-b-2 bg-accent px-4 py-3 sm:px-6 sm:py-4">
+        <header
+          class="flex items-center justify-between gap-1 border-b-2 border-frame bg-accent px-3 py-2 text-ink min-[375px]:gap-3 min-[375px]:px-4 min-[375px]:py-3 sm:px-6 sm:py-4"
+        >
           <h1
             id="brand"
-            class="flex items-center gap-2 text-[1.75rem] font-medium tracking-[-0.035em]"
+            class="flex items-center gap-1 text-[1.35rem] font-medium tracking-[-0.035em] min-[375px]:gap-2 min-[375px]:text-[1.75rem]"
           >
-            <img alt="" src={mark} width="30" height="30" />
+            <img alt="" src={mark} width="30" height="30" class="size-6 min-[375px]:size-7" />
             vidcomp
           </h1>
-          <div class="stripes grow"></div>
+          <div class="stripes hidden grow min-[440px]:block"></div>
+          <ThemePicker />
         </header>
 
-        <div class="grid grid-cols-1 gap-4 p-4 sm:gap-6 sm:p-6">
+        <div class="workspace grid grid-cols-1 gap-4 p-4 sm:gap-6 sm:p-6">
           <input
             hidden
             type="file"
@@ -146,7 +150,7 @@
               <span
                 class={buttonVariants({
                   class:
-                    'w-full group-hover:bg-foreground/85 group-active:bg-accent group-active:text-foreground sm:w-auto'
+                    'w-full group-hover:bg-primary/85 group-active:bg-accent group-active:text-ink sm:w-auto'
                 })}
               >
                 <Upload />Choose video
@@ -162,7 +166,7 @@
                 muted
                 aria-label="Video preview"
                 src={preview}
-                class="aspect-video w-full rounded-lg bg-foreground"
+                class="aspect-video w-full rounded-lg bg-ink"
                 onerror={() => (previewFailed = true)}
               ></video>
             {/if}
@@ -198,7 +202,7 @@
                 {#each targets as limit (limit)}
                   <Radio
                     value={String(limit)}
-                    class="control flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-2 text-sm font-medium hover:bg-muted data-checked:bg-accent sm:px-4"
+                    class="control flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-2 text-sm font-medium hover:bg-muted data-checked:bg-accent data-checked:text-ink min-[700px]:px-4"
                   >
                     {#if target === limit}<Check size={16} strokeWidth={3} />{/if}
                     {limit} MB{limit === targets[0] ? ' · Discord' : ''}
@@ -241,7 +245,52 @@
 <style>
   .stripes {
     height: 13px;
-    background: repeating-linear-gradient(var(--color-foreground) 0 1px, transparent 1px 4px);
+    background: repeating-linear-gradient(var(--color-ink) 0 1px, transparent 1px 4px);
+  }
+
+  @media (max-height: 680px) {
+    section {
+      padding-block: 12px;
+    }
+    header {
+      padding-block: 6px;
+    }
+    .workspace {
+      gap: 12px;
+      padding: 12px;
+    }
+    video {
+      max-height: max(110px, 100svh - 340px);
+    }
+    .drop {
+      padding-block: 24px;
+      gap: 16px;
+    }
+  }
+
+  @media (min-width: 540px) and (max-height: 540px) {
+    section {
+      padding-inline: 16px;
+    }
+    article:has(video) {
+      max-width: 880px;
+    }
+    .workspace:has(video) {
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 1fr);
+      align-items: center;
+    }
+    video {
+      grid-row: span 4;
+      max-height: 100svh;
+      align-self: start;
+    }
+    .drop {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .drop img {
+      max-height: 120px;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -276,10 +325,10 @@
   }
 
   progress::-webkit-progress-value {
-    background: var(--color-foreground);
+    background: var(--color-primary);
   }
 
   progress::-moz-progress-bar {
-    background: var(--color-foreground);
+    background: var(--color-primary);
   }
 </style>

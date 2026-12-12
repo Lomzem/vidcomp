@@ -5,16 +5,36 @@
 @theme {
   --font-sans: 'Onest Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --color-background: #fff;
-  --color-foreground: #232323;
-  --color-muted: #f3f3f3;
-  --color-muted-foreground: #686868;
+  --color-ink: #232323;
+  --color-paper: #fff;
   --color-accent: #a1ffcb;
-  --color-destructive: #ac2244;
-  --shadow-window: 5px 5px var(--color-foreground);
+  --color-background: light-dark(var(--color-paper), #181818);
+  --color-panel: light-dark(var(--color-paper), var(--color-ink));
+  --color-foreground: light-dark(var(--color-ink), var(--color-paper));
+  --color-muted: light-dark(#f3f3f3, #303030);
+  --color-muted-foreground: light-dark(#686868, #bdbdbd);
+  --color-destructive: light-dark(#ac2244, #ff9ca3);
+  --color-primary: light-dark(var(--color-ink), var(--color-accent));
+  --color-primary-foreground: light-dark(var(--color-paper), var(--color-ink));
+  --color-frame: light-dark(var(--color-ink), #0a0a0a);
+  --shadow-window: 5px 5px var(--color-frame);
 }
 
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']) {
+      color-scheme: light;
+    }
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     background-image: radial-gradient(
@@ -31,20 +51,15 @@
 }
 
 @layer components {
-  .control {
-    transition:
-      background-color 120ms,
-      color 120ms;
-  }
-
   .control:active {
     background-color: var(--color-accent);
-    color: var(--color-foreground);
+    color: var(--color-ink);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .control {
-      transition-property: background-color, color, translate, scale;
+      transition-property: translate, scale;
+      transition-duration: 120ms;
       transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 

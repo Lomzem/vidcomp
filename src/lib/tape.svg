@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 52" shape-rendering="crispEdges" fill="#232323">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .spark { fill: #fcfffe }
+      .shadow { fill: #1a1a1a }
+    }
+  </style>
   <defs>
     <g id="star">
       <path d="M5 0h2v3h2v2h3v2H9v2H7v3H5V9H3V7H0V5h3V3h2z"/>
@@ -10,10 +16,10 @@
       <path d="M-1-1h3v3h-3z"/>
     </g>
   </defs>
-  <path fill="#d2dad5" d="M23 48h44v1h6v2h-6v1H23v-1h-6v-2h6z"/>
-  <use href="#star" x="1" y="9"/>
-  <use href="#star" x="76" y="29"/>
-  <path d="M71 0h2v3h3v2h-3v3h-2V5h-3V3h3zM10 37h2v2h2v2h-2v2h-2v-2H8v-2h2zM82 16h2v2h-2zM17 3h2v2h-2z"/>
+  <path class="shadow" fill="#d2dad5" d="M23 48h44v1h6v2h-6v1H23v-1h-6v-2h6z"/>
+  <use class="spark" href="#star" x="1" y="9"/>
+  <use class="spark" href="#star" x="76" y="29"/>
+  <path class="spark" d="M71 0h2v3h3v2h-3v3h-2V5h-3V3h3zM10 37h2v2h2v2h-2v2h-2v-2H8v-2h2zM82 16h2v2h-2zM17 3h2v2h-2z"/>
   <path d="M19 8h52v2h2v2h2v28h-2v2h-2v2H19v-2h-2v-2h-2V12h2v-2h2z"/>
   <path fill="#418a67" d="M19 10h52v2h2v28h-2v2H19v-2h-2V12h2z"/>
   <path fill="#a1ffcb" d="M19 10h52v2h2v23h-2v2H19v-2h-2V12h2z"/>
